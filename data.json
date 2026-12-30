@@ -1,0 +1,99 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "username": "maya_lin",
+      "displayName": "Maya Lin",
+      "bio": "CS sophomore. Learning systems programming and building small web tools."
+    },
+    {
+      "id": "u2",
+      "username": "daniel_o",
+      "displayName": "Daniel Okafor",
+      "bio": "IT major into Linux, networking labs, and late-night coffee."
+    },
+    {
+      "id": "u3",
+      "username": "samir_p",
+      "displayName": "Samir Patel",
+      "bio": "Databases and backend tinkering. Currently debugging Express routes."
+    }
+  ],
+  "posts": [
+    {
+      "id": "p1",
+      "userId": "u1",
+      "text": "Just finished refactoring our lab 4 REST API to use plain JSON file storage instead of overcomplicating it. Much easier to debug.",
+      "createdAt": "2026-12-30T09:15:00.000Z",
+      "likes": [
+        "u2",
+        "u3"
+      ]
+    },
+    {
+      "id": "p2",
+      "userId": "u2",
+      "text": "Anyone else spending way too much time configuring linters when the actual assignment is 150 lines of JavaScript?",
+      "createdAt": "2026-12-30T11:05:00.000Z",
+      "likes": [
+        "u1"
+      ]
+    },
+    {
+      "id": "p3",
+      "userId": "u3",
+      "text": "Tip for anyone testing fetch() locally: check the Network tab before assuming your backend is broken. Saved me twenty minutes today.",
+      "createdAt": "2026-12-30T12:40:00.000Z",
+      "likes": [
+        "u1",
+        "u2"
+      ]
+    },
+    {
+      "id": "p4",
+      "userId": "u1",
+      "text": "Library third floor is quiet today. Good afternoon to wrap up the web dev prototype.",
+      "createdAt": "2026-12-30T13:10:00.000Z",
+      "likes": [
+        "u2"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "id": "c1",
+      "postId": "p1",
+      "userId": "u2",
+      "text": "Same here. Reading the raw JSON file directly makes spotting typos instant.",
+      "createdAt": "2026-12-30T09:32:00.000Z"
+    },
+    {
+      "id": "c2",
+      "postId": "p1",
+      "userId": "u3",
+      "text": "Agreed, zero migration headaches for a prototype.",
+      "createdAt": "2026-12-30T10:04:00.000Z"
+    },
+    {
+      "id": "c3",
+      "postId": "p2",
+      "userId": "u1",
+      "text": "Every single semester. Plain JS and CSS has been a nice break.",
+      "createdAt": "2026-12-30T11:20:00.000Z"
+    }
+  ],
+  "followers": [
+    {
+      "followerId": "u1",
+      "followingId": "u2"
+    },
+    {
+      "followerId": "u2",
+      "followingId": "u1"
+    },
+    {
+      "followerId": "u3",
+      "followingId": "u1"
+    }
+  ]
+}

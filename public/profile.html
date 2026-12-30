@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | Noteboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="profile">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="brand-nav" aria-label="Primary">
+        <a href="/" class="site-title">Noteboard</a>
+        <a href="/" class="nav-link">Feed</a>
+        <a href="/profile.html" id="my-profile-link" class="nav-link">Profile</a>
+      </nav>
+      <div class="user-switcher">
+        <label for="user-select">Active user</label>
+        <select id="user-select" name="activeUser"></select>
+        <button type="button" id="toggle-new-user" aria-expanded="false" aria-controls="new-user-panel">New user</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="new-user-panel" class="new-user-panel" hidden aria-label="Create account">
+    <form id="new-user-form" class="card">
+      <h2>Create quick user</h2>
+      <div class="new-user-grid">
+        <div class="field">
+          <label for="new-username">Username</label>
+          <input
+            type="text"
+            id="new-username"
+            name="username"
+            required
+            minlength="2"
+            maxlength="24"
+            autocomplete="username"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="e.g. alex_k"
+          >
+        </div>
+        <div class="field">
+          <label for="new-display-name">Display name</label>
+          <input type="text" id="new-display-name" name="displayName" maxlength="40" placeholder="Optional">
+        </div>
+      </div>
+      <div class="field">
+        <label for="new-bio">Short bio</label>
+        <input type="text" id="new-bio" name="bio" maxlength="160" placeholder="Optional">
+      </div>
+      <div class="form-actions">
+        <span class="hint">Stored in data.json; active user saved in localStorage.</span>
+        <button type="submit" class="btn-primary">Create and switch</button>
+      </div>
+    </form>
+  </section>
+
+  <main class="container">
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+
+    <section id="profile-card" class="card" aria-labelledby="profile-name">
+      <div class="profile-header">
+        <div>
+          <h1 id="profile-name">Loading profile...</h1>
+          <p id="profile-handle" class="profile-handle"></p>
+        </div>
+        <div id="profile-action-slot"></div>
+      </div>
+      <p id="profile-bio" class="profile-bio"></p>
+      <div class="profile-stats">
+        <span><strong id="follower-count">0</strong> followers</span>
+        <span><strong id="following-count">0</strong> following</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="profile-posts-heading">
+      <h2 id="profile-posts-heading">Posts</h2>
+      <div id="profile-posts" class="post-list"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

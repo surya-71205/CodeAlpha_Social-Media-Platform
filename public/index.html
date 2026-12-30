@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feed | Noteboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="feed">
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="brand-nav" aria-label="Primary">
+        <a href="/" class="site-title">Noteboard</a>
+        <a href="/" class="nav-link" aria-current="page">Feed</a>
+        <a href="/profile.html" id="my-profile-link" class="nav-link">Profile</a>
+      </nav>
+      <div class="user-switcher">
+        <label for="user-select">Active user</label>
+        <select id="user-select" name="activeUser"></select>
+        <button type="button" id="toggle-new-user" aria-expanded="false" aria-controls="new-user-panel">New user</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="new-user-panel" class="new-user-panel" hidden aria-label="Create account">
+    <form id="new-user-form" class="card">
+      <h2>Create quick user</h2>
+      <div class="new-user-grid">
+        <div class="field">
+          <label for="new-username">Username</label>
+          <input
+            type="text"
+            id="new-username"
+            name="username"
+            required
+            minlength="2"
+            maxlength="24"
+            autocomplete="username"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="e.g. alex_k"
+          >
+        </div>
+        <div class="field">
+          <label for="new-display-name">Display name</label>
+          <input type="text" id="new-display-name" name="displayName" maxlength="40" placeholder="Optional">
+        </div>
+      </div>
+      <div class="field">
+        <label for="new-bio">Short bio</label>
+        <input type="text" id="new-bio" name="bio" maxlength="160" placeholder="Optional">
+      </div>
+      <div class="form-actions">
+        <span class="hint">Stored in data.json; active user saved in localStorage.</span>
+        <button type="submit" class="btn-primary">Create and switch</button>
+      </div>
+    </form>
+  </section>
+
+  <main class="container">
+    <h1>Home feed</h1>
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
+
+    <section class="card" aria-labelledby="compose-heading">
+      <h2 id="compose-heading">Write a post</h2>
+      <form id="new-post-form">
+        <div class="field">
+          <label for="post-text">Message</label>
+          <textarea
+            id="post-text"
+            name="text"
+            required
+            maxlength="500"
+            placeholder="Share an update with the feed..."
+          ></textarea>
+        </div>
+        <div class="form-actions">
+          <span id="post-as-hint" class="hint">Posting as ...</span>
+          <button type="submit" class="btn-primary">Post</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="feed-heading">
+      <h2 id="feed-heading">Recent posts</h2>
+      <div id="feed-list" class="post-list"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
